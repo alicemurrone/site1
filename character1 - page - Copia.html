@@ -1,0 +1,857 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#eaf6f7">
+    <title>Ciao, sono Gigi! — Un piccolo amico marino</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        :root {
+            color-scheme: light;
+            font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+            background: #eaf6f7;
+            color: #372b27;
+        }
+
+        .feature-row {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 16px;
+            padding: 0 0 50px;
+        }
+
+        .feature {
+            display: flex;
+            align-items: center;
+            gap: 13px;
+            padding: 17px 18px;
+            border: 1px solid rgba(76, 143, 157, .12);
+            border-radius: 20px;
+            background: rgba(255, 255, 255, .72);
+            box-shadow: 0 12px 30px rgba(67, 117, 129, .045);
+        }
+
+        .feature-icon {
+            display: grid;
+            width: 46px;
+            height: 46px;
+            flex: 0 0 46px;
+            place-items: center;
+            border: 1px solid rgba(89, 169, 180, .15);
+            border-radius: 16px;
+            background: linear-gradient(145deg, #f3ffff, #dff3f5);
+            color: #438d9b;
+        }
+
+        .feature-icon svg {
+            width: 24px;
+            height: 24px;
+            fill: none;
+            stroke: currentColor;
+            stroke-linecap: round;
+            stroke-linejoin: round;
+            stroke-width: 1.8;
+        }
+
+        .feature:nth-child(2) .feature-icon {
+            color: #4a9fb0;
+        }
+
+        .feature:nth-child(3) .feature-icon {
+            color: #588da9;
+        }
+
+        .feature strong {
+            display: block;
+            color: #493a33;
+            font-size: 13px;
+        }
+
+        .feature span {
+            display: block;
+            margin-top: 3px;
+            color: #857b70;
+            font-size: 12px;
+            line-height: 1.4;
+        }
+
+        body {
+            margin: 0;
+            min-width: 320px;
+            min-height: 100vh;
+            overflow-x: hidden;
+            background:
+                radial-gradient(ellipse at 82% 28%, rgba(255, 255, 255, .95), transparent 38%),
+                radial-gradient(ellipse at 4% 82%, rgba(158, 216, 224, .38), transparent 43%),
+                radial-gradient(ellipse at 95% 100%, rgba(203, 233, 239, .72), transparent 48%),
+                #eaf6f7;
+        }
+
+        .stage {
+            width: min(1120px, calc(100% - 64px));
+            margin: 0 auto;
+        }
+
+        .site-header {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 28px 0;
+        }
+
+        .brand {
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+            color: #473731;
+            font-size: 15px;
+            font-weight: 800;
+            letter-spacing: .04em;
+        }
+
+        .brand-mark {
+            display: grid;
+            width: 38px;
+            height: 38px;
+            place-items: center;
+            border-radius: 14px;
+            background: #ffe0d7;
+            font-size: 21px;
+        }
+
+        .header-note {
+            color: #7d756b;
+            font-size: 13px;
+            font-weight: 600;
+        }
+
+        .hero {
+            display: grid;
+            min-height: min(690px, calc(100vh - 110px));
+            grid-template-columns: .9fr 1.1fr;
+            align-items: center;
+            gap: 40px;
+            padding: 16px 0 42px;
+        }
+
+        .hero-copy {
+            position: relative;
+            z-index: 1;
+            padding: 24px 0;
+        }
+
+        .eyebrow {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            padding: 9px 14px;
+            border: 1px solid rgba(77, 132, 128, .15);
+            border-radius: 999px;
+            background: rgba(255, 255, 255, .72);
+            color: #527d76;
+            font-size: 12px;
+            font-weight: 800;
+            letter-spacing: .08em;
+            text-transform: uppercase;
+        }
+
+        .eyebrow::before {
+            width: 7px;
+            height: 7px;
+            border-radius: 50%;
+            background: #75b9a2;
+            content: "";
+            box-shadow: 0 0 0 4px rgba(117, 185, 162, .14);
+        }
+
+        .hero h1 {
+            max-width: 520px;
+            margin: 22px 0 16px;
+            color: #3e302b;
+            font-size: clamp(42px, 5.2vw, 68px);
+            font-weight: 850;
+            letter-spacing: -.065em;
+            line-height: .99;
+        }
+
+        .hero h1 span {
+            color: #df5147;
+        }
+
+        .hero-description {
+            max-width: 430px;
+            margin: 0;
+            color: #746961;
+            font-size: clamp(16px, 1.7vw, 19px);
+            line-height: 1.7;
+        }
+
+        .try-note {
+            display: flex;
+            max-width: 390px;
+            align-items: center;
+            gap: 12px;
+            margin-top: 28px;
+            padding: 14px 16px;
+            border: 1px solid rgba(225, 125, 102, .16);
+            border-radius: 18px;
+            background: rgba(255, 255, 255, .7);
+            color: #68574f;
+            font-size: 14px;
+            font-weight: 650;
+            line-height: 1.45;
+            box-shadow: 0 10px 30px rgba(83, 62, 47, .04);
+        }
+
+        .try-note-icon {
+            display: grid;
+            width: 36px;
+            height: 36px;
+            flex: 0 0 36px;
+            place-items: center;
+            border-radius: 12px;
+            background: #fff0e8;
+            font-size: 18px;
+        }
+
+        .hero-art {
+            position: relative;
+            display: grid;
+            min-width: 0;
+            min-height: 530px;
+            place-items: center;
+            border: 1px solid rgba(255, 255, 255, .84);
+            border-radius: 38px;
+            background:
+                radial-gradient(ellipse at 52% 47%, rgba(255, 255, 255, .98), rgba(255, 255, 255, .56) 52%, transparent 73%),
+                linear-gradient(145deg, rgba(255, 255, 255, .72), rgba(213, 237, 239, .38));
+            box-shadow: 0 28px 80px rgba(54, 112, 124, .09), inset 0 1px 0 rgba(255, 255, 255, .9);
+            perspective: 900px;
+            perspective-origin: center;
+        }
+
+        .art-decoration {
+            position: absolute;
+            top: 28px;
+            right: 28px;
+            display: flex;
+            align-items: center;
+            gap: 7px;
+            padding: 8px 12px;
+            border-radius: 999px;
+            background: rgba(255, 255, 255, .72);
+            color: #898176;
+            font-size: 11px;
+            font-weight: 700;
+            letter-spacing: .04em;
+        }
+
+        .art-decoration::before {
+            content: "✦";
+            color: #e8a94b;
+            font-size: 14px;
+        }
+
+        .scene {
+            position: relative;
+            width: min(100%, 520px);
+            height: clamp(320px, 52vh, 480px);
+            min-height: 320px;
+            touch-action: none;
+        }
+
+        .scene canvas {
+            display: block;
+            width: 100%;
+            height: 100%;
+        }
+
+        .ripple-layer {
+            position: fixed;
+            z-index: 20;
+            inset: 0;
+            overflow: hidden;
+            pointer-events: none;
+        }
+
+        .water-ripple {
+            position: absolute;
+            width: 24px;
+            aspect-ratio: 1;
+            border: 2px solid rgba(112, 190, 205, .82);
+            border-radius: 50%;
+            opacity: 0;
+            transform: translate(-50%, -50%) scale(.25);
+            box-shadow: 0 0 8px rgba(112, 190, 205, .24), inset 0 0 5px rgba(112, 190, 205, .2);
+        }
+
+        .water-ripple::before,
+        .water-ripple::after {
+            position: absolute;
+            content: "";
+            inset: -2px;
+            border: 1px solid rgba(112, 190, 205, .66);
+            border-radius: inherit;
+            opacity: 0;
+        }
+
+        .water-ripple.is-active {
+            animation: ripple-spread 1.15s ease-out forwards;
+        }
+
+        .water-ripple.is-active::before {
+            animation: ripple-spread 1.15s .16s ease-out forwards;
+        }
+
+        .water-ripple.is-active::after {
+            animation: ripple-spread 1.15s .32s ease-out forwards;
+        }
+
+        @keyframes ripple-spread {
+            0% { opacity: .8; transform: scale(.25); }
+            100% { opacity: 0; transform: scale(4.2); }
+        }
+
+        .bubble {
+            position: absolute;
+            z-index: 1;
+            top: 53%;
+            left: 50%;
+            width: 30px;
+            aspect-ratio: 1;
+            border: 1px solid rgba(255, 255, 255, .95);
+            border-radius: 50%;
+            background: radial-gradient(circle at 32% 27%, rgba(255, 255, 255, .95) 0 7%, rgba(221, 246, 255, .55) 20%, rgba(178, 224, 245, .2) 58%, rgba(255, 255, 255, .48) 72%, rgba(255, 255, 255, .86) 78%, rgba(173, 219, 241, .16) 84%);
+            box-shadow: inset -3px -3px 7px rgba(100, 169, 202, .24), 0 1px 5px rgba(80, 129, 154, .16);
+            opacity: 0;
+            pointer-events: none;
+            transform: translate(-50%, 0) scale(.4);
+        }
+
+        .bubble.is-active {
+            animation: bubble-rise-and-pop 2.55s ease-out forwards;
+        }
+
+        .bubble-pop {
+            position: absolute;
+            inset: -2px;
+            border: 2px solid rgba(212, 243, 255, .95);
+            border-radius: 50%;
+            opacity: 0;
+            transform: scale(.5);
+        }
+
+        .bubble.is-active .bubble-pop {
+            animation: bubble-pop-burst 2.55s ease-out forwards;
+        }
+
+        @keyframes bubble-rise-and-pop {
+            0% { opacity: 0; transform: translate(-50%, 0) scale(.4); }
+            8% { opacity: .95; transform: translate(-50%, -10px) scale(1); }
+            55% { opacity: .92; transform: translate(-50%, -82px) scale(1.05); }
+            64% { opacity: .8; transform: translate(-50%, -90px) scale(1.3); }
+            72% { opacity: 0; transform: translate(-50%, -96px) scale(1.8); }
+            100% { opacity: 0; transform: translate(-50%, -96px) scale(1.8); }
+        }
+
+        @keyframes bubble-pop-burst {
+            0%, 62% { opacity: 0; transform: scale(.5); }
+            67% { opacity: .95; transform: scale(1.2); }
+            78%, 100% { opacity: 0; transform: scale(2.2); }
+        }
+
+        @media (max-width: 760px) {
+            .stage {
+                width: min(100% - 36px, 560px);
+            }
+
+            .site-header {
+                padding: 18px 0;
+            }
+
+            .brand {
+                gap: 7px;
+                font-size: 11px;
+                letter-spacing: .02em;
+                white-space: nowrap;
+            }
+
+            .brand-mark {
+                width: 34px;
+                height: 34px;
+                flex: 0 0 34px;
+                font-size: 19px;
+            }
+
+            .header-note {
+                font-size: 11px;
+            }
+
+            .hero {
+                min-height: 0;
+                grid-template-columns: 1fr;
+                gap: 20px;
+                padding: 20px 0 28px;
+            }
+
+            .hero-copy {
+                padding: 12px 0 0;
+            }
+
+            .hero h1 {
+                max-width: 560px;
+                margin-top: 17px;
+                font-size: clamp(42px, 10vw, 60px);
+            }
+
+            .hero-description {
+                max-width: 560px;
+                font-size: 16px;
+            }
+
+            .try-note {
+                margin-top: 18px;
+            }
+
+            .hero-art {
+                min-height: 0;
+                border-radius: 28px;
+            }
+
+            .scene {
+                width: 100%;
+                height: min(440px, 68vw);
+                min-height: 310px;
+            }
+
+            .art-decoration {
+                top: 14px;
+                right: 14px;
+            }
+
+            .feature-row {
+                grid-template-columns: 1fr;
+                gap: 10px;
+                padding-bottom: 28px;
+            }
+
+            .feature {
+                padding: 13px 15px;
+            }
+        }
+
+        @media (max-width: 380px) {
+            .stage {
+                width: calc(100% - 28px);
+            }
+
+            .header-note {
+                max-width: 130px;
+                text-align: right;
+            }
+
+            .scene {
+                min-height: 280px;
+            }
+        }
+
+        @media (prefers-reduced-motion: reduce) {
+            *, *::before, *::after {
+                scroll-behavior: auto !important;
+                animation-duration: .01ms !important;
+                animation-iteration-count: 1 !important;
+            }
+        }
+    </style>
+</head>
+<body>
+    <main class="stage">
+        <header class="site-header">
+            <div class="brand"><span class="brand-mark" aria-hidden="true">🦀</span> PICCOLI AMICI MARINI</div>
+            <span class="header-note">Un angolino di mare tutto tuo</span>
+        </header>
+        <section class="hero" aria-labelledby="hero-title">
+            <div class="hero-copy">
+                <span class="eyebrow">Pronto a fare amicizia?</span>
+                <h1 id="hero-title">Ciao, sono <span>Gigi!</span></h1>
+                <p class="hero-description">Un granchietto curioso, un po’ timido e pieno di sorprese. Mi piace conoscere nuovi amici… vuoi giocare con me?</p>
+                <div class="try-note">
+                    <span class="try-note-icon" aria-hidden="true">👋</span>
+                    <span>Prova a cliccare intorno a me: ti saluto con la chela e ti regalo un sorriso!</span>
+                </div>
+            </div>
+            <div class="hero-art">
+                <span class="art-decoration">Un amico tutto da scoprire</span>
+                <div class="scene" id="scene" role="button" tabindex="0" aria-label="Gigi, granchio rosso 3D. Clicca sullo sfondo per salutarlo o sul granchio per farlo parlare con una bolla." aria-pressed="false">
+                    <p id="status" class="sr-only" aria-live="polite">Caricamento di Gigi, il granchio 3D.</p>
+                    <span class="bubble" id="bubble" aria-hidden="true"><span class="bubble-pop"></span></span>
+                </div>
+            </div>
+        </section>
+        <section class="feature-row" aria-label="Cose che Gigi sa fare">
+            <div class="feature">
+                <span class="feature-icon" aria-hidden="true">
+                    <svg viewBox="0 0 24 24"><path d="M2.5 12s3.4-6 9.5-6 9.5 6 9.5 6-3.4 6-9.5 6-9.5-6-9.5-6Z"/><circle cx="12" cy="12" r="2.7"/></svg>
+                </span>
+                <div><strong>Ti segue con lo sguardo</strong><span>Muovi il mouse e guarda i suoi occhietti!</span></div>
+            </div>
+            <div class="feature">
+                <span class="feature-icon" aria-hidden="true">
+                    <svg viewBox="0 0 24 24"><path d="M3 9c2.2 0 2.2-2 4.5-2S9.8 9 12 9s2.2-2 4.5-2S18.8 9 21 9"/><path d="M3 14c2.2 0 2.2-2 4.5-2s2.3 2 4.5 2 2.2-2 4.5-2 2.3 2 4.5 2"/><path d="M5 19c1.7 0 1.7-1.5 3.5-1.5S10.3 19 12 19"/></svg>
+                </span>
+                <div><strong>Adora gli schizzi</strong><span>Clicca sullo sfondo: apparirà un’onda.</span></div>
+            </div>
+            <div class="feature">
+                <span class="feature-icon" aria-hidden="true">
+                    <svg viewBox="0 0 24 24"><circle cx="10" cy="13" r="5"/><circle cx="17.5" cy="7" r="2.5"/><circle cx="18" cy="17.5" r="1.5"/><path d="M8.2 11.4a2.1 2.1 0 0 1 2-1.2"/></svg>
+                </span>
+                <div><strong>Fa bolle magiche</strong><span>Clicca sul granchio e aspetta la sorpresa.</span></div>
+            </div>
+        </section>
+    </main>
+    <div class="ripple-layer" aria-hidden="true"><span class="water-ripple" id="water-ripple"></span></div>
+    <script src="https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.min.js"
+            onerror="document.querySelector('#status').textContent = 'Impossibile caricare Three.js. Controlla la connessione Internet.'"></script>
+    <script>
+        const sceneElement = document.querySelector("#scene");
+        const status = document.querySelector("#status");
+        const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
+
+        if (!window.THREE) {
+            status.textContent = "Three.js non è disponibile. Controlla la connessione Internet e ricarica la pagina.";
+            throw new Error("Three.js non è stato caricato.");
+        }
+
+        const scene = new THREE.Scene();
+        const camera = new THREE.PerspectiveCamera(34, 1, 0.1, 100);
+        camera.position.set(0, 0, 8);
+
+        const renderer = new THREE.WebGLRenderer({ alpha: true, antialias: true });
+        renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
+        renderer.shadowMap.enabled = true;
+        renderer.shadowMap.type = THREE.PCFSoftShadowMap;
+        renderer.outputColorSpace = THREE.SRGBColorSpace;
+        renderer.toneMapping = THREE.ACESFilmicToneMapping;
+        renderer.toneMappingExposure = 1.15;
+        sceneElement.appendChild(renderer.domElement);
+
+        scene.add(new THREE.HemisphereLight(0xfff7ed, 0x51475b, 1.55));
+
+        const keyLight = new THREE.DirectionalLight(0xffe6c6, 3.5);
+        keyLight.position.set(-4, 5, 6);
+        keyLight.castShadow = true;
+        keyLight.shadow.mapSize.set(1024, 1024);
+        scene.add(keyLight);
+
+        const fillLight = new THREE.PointLight(0xffb875, 14, 12);
+        fillLight.position.set(3.5, 1.5, 4);
+        scene.add(fillLight);
+
+        const rimLight = new THREE.DirectionalLight(0xa6dfff, 2.2);
+        rimLight.position.set(1, 3, -4);
+        scene.add(rimLight);
+        const faceLight = new THREE.PointLight(0xffffff, 4.5, 9);
+        faceLight.position.set(-0.5, 0.8, 4);
+        scene.add(faceLight);
+
+        const crab = new THREE.Group();
+        scene.add(crab);
+
+        const materials = {
+            skin: new THREE.MeshPhysicalMaterial({
+                color: 0xe94b3f,
+                metalness: 0,
+                roughness: 0.28,
+                clearcoat: 0.68,
+                clearcoatRoughness: 0.24,
+                sheen: 0.16,
+                sheenColor: new THREE.Color(0xffa08b),
+                sheenRoughness: 0.48
+            }),
+            side: new THREE.MeshPhysicalMaterial({
+                color: 0xb83432,
+                metalness: 0,
+                roughness: 0.36,
+                clearcoat: 0.42
+            }),
+            limb: new THREE.MeshPhysicalMaterial({
+                color: 0xd94339,
+                metalness: 0,
+                roughness: 0.28,
+                clearcoat: 0.6,
+                clearcoatRoughness: 0.24
+            }),
+            eyeRim: new THREE.MeshPhysicalMaterial({ color: 0xa83c36, roughness: 0.33, clearcoat: 0.5 }),
+            eye: new THREE.MeshPhysicalMaterial({ color: 0xfff5e8, roughness: 0.2, clearcoat: 0.58 }),
+            iris: new THREE.MeshPhysicalMaterial({ color: 0x55352e, roughness: 0.25, clearcoat: 0.35 }),
+            dark: new THREE.MeshPhysicalMaterial({ color: 0x17181c, roughness: 0.16, clearcoat: 0.9 }),
+            mouth: new THREE.MeshStandardMaterial({ color: 0x69232a, roughness: 0.48 }),
+            lip: new THREE.MeshPhysicalMaterial({ color: 0xf48678, metalness: 0, roughness: 0.27, clearcoat: 0.5 }),
+            blush: new THREE.MeshPhysicalMaterial({ color: 0xee8177, roughness: 0.48, transparent: true, opacity: 0.48 }),
+            shine: new THREE.MeshBasicMaterial({ color: 0xffffff })
+        };
+
+        function addSphere(parent, material, position, scale, geometryRadius = 1) {
+            const mesh = new THREE.Mesh(
+                new THREE.SphereGeometry(geometryRadius, 40, 32),
+                material
+            );
+            mesh.position.set(...position);
+            mesh.scale.set(...scale);
+            mesh.castShadow = true;
+            mesh.receiveShadow = true;
+            parent.add(mesh);
+            return mesh;
+        }
+
+        function addCurve(parent, points, radius, material) {
+            const curve = new THREE.CatmullRomCurve3(points.map(point => new THREE.Vector3(...point)));
+            const mesh = new THREE.Mesh(new THREE.TubeGeometry(curve, 32, radius, 10, false), material);
+            mesh.castShadow = true;
+            parent.add(mesh);
+            return mesh;
+        }
+
+        const shellRim = addSphere(crab, materials.side, [0, -0.2, 0.08], [1.31, 0.92, 0.49]);
+        const body = addSphere(crab, materials.skin, [0, -0.16, 0.2], [1.25, 0.87, 0.55]);
+        shellRim.name = "crab-shell-rim";
+        body.name = "crab-shell";
+
+        for (const side of [-1, 1]) {
+            addSphere(crab, materials.blush, [side * 0.67, -0.27, 0.65], [0.15, 0.065, 0.022]);
+        }
+
+        const claws = [];
+        for (const side of [-1, 1]) {
+            const clawPivot = new THREE.Group();
+            clawPivot.position.set(side * 1.12, 0.53, -0.03);
+            crab.add(clawPivot);
+            const clawArm = addSphere(clawPivot, materials.limb, [0, 0, 0], [0.28, 0.17, 0.2]);
+            clawArm.rotation.z = side * 0.7;
+            const clawJoint = addSphere(clawPivot, materials.limb, [side * 0.19, 0.19, 0.06], [0.2, 0.2, 0.18]);
+            clawJoint.rotation.z = side * 0.25;
+
+            const clawShape = new THREE.Shape();
+            clawShape.moveTo(-0.2, -0.5);
+            clawShape.quadraticCurveTo(-0.56, -0.17, -0.45, 0.2);
+            clawShape.quadraticCurveTo(-0.36, 0.52, -0.16, 0.43);
+            clawShape.quadraticCurveTo(-0.06, 0.38, 0.02, 0.06);
+            clawShape.quadraticCurveTo(0.14, 0.41, 0.37, 0.48);
+            clawShape.quadraticCurveTo(0.55, 0.49, 0.5, 0.17);
+            clawShape.quadraticCurveTo(0.45, -0.2, 0.18, -0.47);
+            clawShape.quadraticCurveTo(0, -0.61, -0.2, -0.5);
+            const claw = new THREE.Mesh(
+                new THREE.ExtrudeGeometry(clawShape, {
+                    depth: 0.24,
+                    bevelEnabled: true,
+                    bevelSegments: 6,
+                    bevelSize: 0.09,
+                    bevelThickness: 0.08,
+                    curveSegments: 12
+                }),
+                [materials.skin, materials.side]
+            );
+            claw.position.set(side * 0.27, 0.39, 0.07);
+            claw.rotation.z = -side * 0.28;
+            claw.scale.x = side;
+            claw.castShadow = true;
+            claw.receiveShadow = true;
+            clawPivot.add(claw);
+            claws.push({ pivot: clawPivot, side, baseY: clawPivot.position.y, baseRotation: clawPivot.rotation.z });
+
+            const legYs = [0.18, -0.16, -0.5, -0.78];
+            for (let index = 0; index < legYs.length; index++) {
+                const y = legYs[index];
+                const upper = addSphere(crab, materials.limb, [
+                    side * 1.12, y, -0.08
+                ], [0.3, 0.12, 0.14]);
+                upper.rotation.z = side * (index === 0 ? -0.6 : 0.42);
+                const lower = addSphere(crab, materials.limb, [
+                    side * 1.48, y + (index === 0 ? -0.16 : -0.08), -0.1
+                ], [0.34, 0.095, 0.11]);
+                lower.rotation.z = side * (index === 0 ? 0.72 : -0.28);
+                addSphere(crab, materials.side, [side * 1.32, y - 0.02, -0.06], [0.12, 0.12, 0.12]);
+            }
+        }
+
+        const mouthGroup = new THREE.Group();
+        mouthGroup.position.set(0, -0.34, 0.77);
+        crab.add(mouthGroup);
+        const mouthCavity = addSphere(mouthGroup, materials.mouth, [0, -0.005, 0.02], [0.12, 0.03, 0.045]);
+        const lowerLip = addCurve(mouthGroup, [
+            [-0.12, -0.025, 0.055],
+            [0, -0.065, 0.07],
+            [0.12, -0.025, 0.055]
+        ], 0.023, materials.lip);
+        const bubbleElement = document.querySelector("#bubble");
+        const rippleElement = document.querySelector("#water-ripple");
+        const raycaster = new THREE.Raycaster();
+        const pointerPosition = new THREE.Vector2();
+        const bubbleMotion = { active: false, elapsed: 0 };
+        const crabReaction = { active: false, elapsed: 0, targetX: 0, targetY: 0, side: -1 };
+        const clock = new THREE.Clock();
+
+        function blowBubble() {
+            if (bubbleMotion.active) return;
+            bubbleMotion.active = true;
+            bubbleMotion.elapsed = 0;
+            bubbleElement.classList.remove("is-active");
+            void bubbleElement.offsetWidth;
+            bubbleElement.classList.add("is-active");
+            sceneElement.setAttribute("aria-pressed", "true");
+            status.textContent = "Il granchio soffia una bolla.";
+        }
+
+        function handlePointerDown(event) {
+            const rect = renderer.domElement.getBoundingClientRect();
+            const insideCanvas = event.clientX >= rect.left && event.clientX <= rect.right
+                && event.clientY >= rect.top && event.clientY <= rect.bottom;
+            if (insideCanvas) {
+                pointerPosition.x = ((event.clientX - rect.left) / rect.width) * 2 - 1;
+                pointerPosition.y = -((event.clientY - rect.top) / rect.height) * 2 + 1;
+                raycaster.setFromCamera(pointerPosition, camera);
+                const hits = raycaster.intersectObject(crab, true);
+                if (hits.length) {
+                    rippleElement.classList.remove("is-active");
+                    if (hits.some(hit => hit.object === body)) blowBubble();
+                    return;
+                }
+            }
+
+            rippleElement.classList.remove("is-active");
+            rippleElement.style.left = `${event.clientX}px`;
+            rippleElement.style.top = `${event.clientY}px`;
+            void rippleElement.offsetWidth;
+            rippleElement.classList.add("is-active");
+
+            const sceneRect = sceneElement.getBoundingClientRect();
+            const localX = (event.clientX - (sceneRect.left + sceneRect.width / 2)) / (sceneRect.width / 2);
+            const localY = (event.clientY - (sceneRect.top + sceneRect.height / 2)) / (sceneRect.height / 2);
+            crabReaction.active = true;
+            crabReaction.elapsed = 0;
+            crabReaction.targetY = THREE.MathUtils.clamp(localX, -1, 1) * 0.72;
+            crabReaction.targetX = THREE.MathUtils.clamp(localY, -1, 1) * 0.28;
+            crabReaction.side = localX < 0 ? -1 : 1;
+            status.textContent = "Il granchio si gira, alza la chela e sorride.";
+        }
+
+        window.addEventListener("pointerdown", handlePointerDown);
+        sceneElement.addEventListener("keydown", event => {
+            if (event.key === "Enter" || event.key === " ") {
+                event.preventDefault();
+                blowBubble();
+            }
+        });
+
+        const pupils = [];
+        for (const side of [-1, 1]) {
+            const eye = new THREE.Group();
+            eye.position.set(side * 0.39, 0.57, 0.48);
+            crab.add(eye);
+            addCurve(eye, [
+                [0, -0.3, -0.03],
+                [0, -0.16, 0.02],
+                [0, 0, 0.04]
+            ], 0.09, materials.limb);
+            addSphere(eye, materials.eyeRim, [0, 0.02, 0.04], [0.21, 0.22, 0.17]);
+            addSphere(eye, materials.eye, [0, 0.025, 0.085], [0.18, 0.19, 0.15]);
+
+            const pupil = new THREE.Group();
+            pupil.position.set(0, 0.015, 0.21);
+            eye.add(pupil);
+            addSphere(pupil, materials.iris, [0, 0, 0], [0.115, 0.13, 0.085]);
+            addSphere(pupil, materials.dark, [0, 0, 0.035], [0.082, 0.1, 0.065]);
+            addSphere(pupil, materials.shine, [-0.035, 0.052, 0.09], [0.035, 0.04, 0.022]);
+            addSphere(pupil, materials.shine, [0.045, -0.04, 0.085], [0.014, 0.016, 0.01]);
+            pupils.push(pupil);
+        }
+
+        const pointer = { x: 0, y: 0 };
+        const rotation = { x: 0, y: 0, z: 0 };
+        const gaze = { x: 0, y: 0 };
+
+        function trackPointer(event) {
+            pointer.x = (event.clientX / window.innerWidth - 0.5) * 2;
+            pointer.y = (event.clientY / window.innerHeight - 0.5) * 2;
+        }
+
+        window.addEventListener("pointermove", trackPointer);
+        window.addEventListener("pointerleave", () => {
+            pointer.x = 0;
+            pointer.y = 0;
+        });
+
+        function resizeScene() {
+            const { width, height } = sceneElement.getBoundingClientRect();
+            if (!width || !height) return;
+            camera.aspect = width / height;
+            camera.position.z = width < 360 ? 8.8 : 8;
+            camera.updateProjectionMatrix();
+            renderer.setSize(width, height, false);
+        }
+
+        new ResizeObserver(resizeScene).observe(sceneElement);
+        resizeScene();
+
+        function animate() {
+            const delta = clock.getDelta();
+            if (crabReaction.active) {
+                crabReaction.elapsed += delta;
+                if (crabReaction.elapsed >= 1.8) crabReaction.active = false;
+            }
+            const headEase = reducedMotion.matches ? 0.12 : 0.045;
+            const eyeEase = reducedMotion.matches ? 0.2 : 0.16;
+            const targetX = crabReaction.active ? crabReaction.targetX : -pointer.y * 0.3;
+            const targetY = crabReaction.active ? crabReaction.targetY : pointer.x * 0.43;
+            const targetZ = pointer.x * -0.08;
+            const targetGazeX = pointer.x * 0.075;
+            const targetGazeY = -pointer.y * 0.07;
+
+            rotation.x += (targetX - rotation.x) * headEase;
+            rotation.y += (targetY - rotation.y) * headEase;
+            rotation.z += (targetZ - rotation.z) * headEase;
+            gaze.x += (targetGazeX - gaze.x) * eyeEase;
+            gaze.y += (targetGazeY - gaze.y) * eyeEase;
+
+            crab.rotation.set(rotation.x, rotation.y, rotation.z);
+            crab.position.y = Math.sin(clock.elapsedTime * 1.5) * 0.025;
+            pupils.forEach(pupil => pupil.position.set(gaze.x, gaze.y, 0.21));
+            const clawLift = crabReaction.active
+                ? Math.sin(Math.PI * Math.min(crabReaction.elapsed / 1.8, 1))
+                : 0;
+            lowerLip.scale.y = 1 + clawLift * 0.65;
+            claws.forEach(claw => {
+                const lift = claw.side === crabReaction.side ? clawLift : 0;
+                claw.pivot.position.y = claw.baseY + lift * 0.32;
+                claw.pivot.rotation.z = claw.baseRotation + claw.side * lift * 0.3;
+            });
+
+            if (bubbleMotion.active) {
+                bubbleMotion.elapsed += delta;
+                const riseDuration = 1.9;
+                const popDuration = 0.65;
+                const elapsed = bubbleMotion.elapsed;
+                const mouthOpen = Math.sin(Math.min(elapsed / 0.48, 1) * Math.PI);
+                mouthCavity.scale.y = 0.035 + mouthOpen * 0.11;
+                lowerLip.position.y = -0.045 - mouthOpen * 0.12;
+
+                if (elapsed >= riseDuration + popDuration) {
+                    bubbleMotion.active = false;
+                    sceneElement.setAttribute("aria-pressed", "false");
+                    status.textContent = "La bolla è scoppiata.";
+                }
+            } else {
+                mouthCavity.scale.y = 0.035;
+                lowerLip.position.y = -0.045;
+            }
+
+            renderer.render(scene, camera);
+            requestAnimationFrame(animate);
+        }
+
+        status.textContent = "Gigi, il granchio 3D, è pronto. Muovi il puntatore e clicca sullo sfondo per salutarlo.";
+        animate();
+    </script>
+</body>
+</html>
