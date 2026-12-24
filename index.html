@@ -1,20 +1,858 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="it">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Document</title>
+    <meta name="theme-color" content="#fcfbf7">
+    <meta name="description" content="piccolimondi. — esperienze creative per crescere, giocare e sognare.">
+    <title>piccolimondi. — Piccoli mondi, grandi sogni</title>
     <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        paper: "#fcfbf7",
+                        ink: "#202020",
+                        powder: "#b1d0db",
+                        lilac: "#d9cbe9",
+                        peach: "#e8a37e",
+                        butter: "#fff2ba",
+                        sage: "#dcebe5"
+                    },
+                    fontFamily: {
+                        sans: ["Helvetica Neue", "Helvetica", "Arial", "sans-serif"],
+                        display: ["Arial Black", "Helvetica Neue", "Arial", "sans-serif"]
+                    }
+                }
+            }
+        };
+    </script>
+    <style>
+        :root {
+            --paper: #fcfbf7;
+            --ink: #202020;
+            --blue: #b1d0db;
+            --lilac: #d9cbe9;
+            --peach: #e8a37e;
+            --yellow: #fff2ba;
+            --sage: #dcebe5;
+            --line: #dedbd3;
+        }
 
+        * {
+            box-sizing: border-box;
+        }
+
+        html {
+            overflow-x: hidden;
+            scroll-behavior: smooth;
+        }
+
+        body {
+            margin: 0;
+            overflow-x: hidden;
+            background: var(--paper);
+            color: var(--ink);
+            font-family: "Helvetica Neue", Helvetica, Arial, sans-serif;
+            -webkit-font-smoothing: antialiased;
+        }
+
+        a {
+            color: inherit;
+            text-decoration: none;
+        }
+
+        button,
+        a {
+            -webkit-tap-highlight-color: transparent;
+        }
+
+        .skip-link {
+            position: fixed;
+            z-index: 100;
+            top: 12px;
+            left: 12px;
+            padding: 10px 16px;
+            border: 1px solid var(--ink);
+            background: var(--paper);
+            transform: translateY(-150%);
+            transition: transform 180ms ease;
+        }
+
+        .skip-link:focus {
+            transform: translateY(0);
+        }
+
+        .page-shell {
+            width: min(1560px, calc(100% - 64px));
+            margin: 0 auto;
+        }
+
+        .site-header {
+            position: relative;
+            z-index: 20;
+            display: flex;
+            height: 88px;
+            align-items: center;
+            justify-content: space-between;
+        }
+
+        .brand {
+            font-size: clamp(18px, 1.6vw, 24px);
+            font-weight: 850;
+            letter-spacing: -.055em;
+        }
+
+        .brand-dot {
+            color: var(--peach);
+        }
+
+        .nav {
+            display: flex;
+            align-items: center;
+            gap: 34px;
+            font-size: 13px;
+            font-weight: 500;
+        }
+
+        .nav a {
+            position: relative;
+            padding: 8px 0;
+        }
+
+        .nav a::after {
+            position: absolute;
+            right: 0;
+            bottom: 3px;
+            left: 0;
+            height: 1px;
+            background: var(--ink);
+            content: "";
+            transform: scaleX(0);
+            transform-origin: right;
+            transition: transform 180ms ease;
+        }
+
+        .nav a:hover::after,
+        .nav a:focus-visible::after {
+            transform: scaleX(1);
+            transform-origin: left;
+        }
+
+        .hero {
+            position: relative;
+            display: grid;
+            min-height: calc(100svh - 88px);
+            grid-template-columns: 1fr 1fr;
+            align-items: center;
+            padding: 24px 0 56px;
+        }
+
+        .hero-title {
+            position: relative;
+            z-index: 3;
+            display: contents;
+            margin: 0;
+            font-family: Arial Black, "Helvetica Neue", Arial, sans-serif;
+            font-size: clamp(72px, 8.9vw, 150px);
+            font-weight: 950;
+            letter-spacing: -.082em;
+            line-height: .78;
+            text-transform: uppercase;
+        }
+
+        .hero-title span {
+            display: block;
+            white-space: nowrap;
+        }
+
+        .title-left,
+        .title-right {
+            position: relative;
+            z-index: 3;
+            align-self: center;
+        }
+
+        .title-left {
+            justify-self: start;
+            transform: translateY(-28px);
+        }
+
+        .title-right {
+            justify-self: end;
+            transform: translateY(32px);
+            text-align: right;
+        }
+
+        .hero-illustration {
+            position: absolute;
+            z-index: 2;
+            top: 50%;
+            left: 50%;
+            width: clamp(390px, 38vw, 590px);
+            transform: translate(-50%, -50%);
+            animation: character-in 900ms cubic-bezier(.22, .75, .22, 1) both;
+        }
+
+        .hero-illustration svg {
+            display: block;
+            width: 100%;
+            height: auto;
+            overflow: visible;
+        }
+
+        .hero-copy {
+            position: absolute;
+            z-index: 5;
+            right: 6.5%;
+            bottom: 20%;
+            width: clamp(240px, 22vw, 340px);
+            margin: 0;
+            font-size: clamp(14px, 1.15vw, 18px);
+            font-weight: 400;
+            line-height: 1.55;
+        }
+
+        .hero-actions {
+            position: absolute;
+            z-index: 5;
+            bottom: 10%;
+            left: 50%;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            transform: translateX(-50%);
+        }
+
+        .button {
+            display: inline-flex;
+            min-height: 50px;
+            align-items: center;
+            justify-content: center;
+            gap: 14px;
+            padding: 0 24px;
+            border: 1px solid var(--ink);
+            border-radius: 999px;
+            background: transparent;
+            font-size: 14px;
+            font-weight: 650;
+            transition: color 180ms ease, background 180ms ease, transform 180ms ease;
+        }
+
+        .button:hover,
+        .button:focus-visible {
+            transform: translateY(-3px);
+        }
+
+        .button-primary {
+            border-color: var(--ink);
+            background: var(--ink);
+            color: var(--paper);
+        }
+
+        .button-primary:hover,
+        .button-primary:focus-visible {
+            background: #343434;
+        }
+
+        .button-secondary:hover,
+        .button-secondary:focus-visible {
+            background: var(--ink);
+            color: var(--paper);
+        }
+
+        .arrow {
+            display: inline-grid;
+            width: 28px;
+            height: 28px;
+            place-items: center;
+            border: 1px solid currentColor;
+            border-radius: 50%;
+            font-size: 15px;
+            transition: transform 180ms ease;
+        }
+
+        .button:hover .arrow,
+        .button:focus-visible .arrow {
+            transform: translateX(3px);
+        }
+
+        .badge {
+            position: absolute;
+            z-index: 6;
+            top: 13%;
+            right: 8%;
+            width: clamp(82px, 7vw, 112px);
+            aspect-ratio: 1;
+            animation: float 4.8s ease-in-out infinite;
+        }
+
+        .badge svg {
+            width: 100%;
+            height: 100%;
+            overflow: visible;
+        }
+
+        .badge-text {
+            fill: var(--ink);
+            font-size: 8px;
+            font-weight: 700;
+            letter-spacing: 1.8px;
+            text-transform: uppercase;
+        }
+
+        .deco-star {
+            position: absolute;
+            z-index: 4;
+            left: 25%;
+            bottom: 25%;
+            width: 38px;
+            height: 38px;
+            color: var(--peach);
+            animation: twinkle 3.6s ease-in-out infinite;
+        }
+
+        .deco-dot {
+            position: absolute;
+            z-index: 1;
+            right: 28%;
+            bottom: 15%;
+            width: 9px;
+            height: 9px;
+            border: 1px solid var(--ink);
+            border-radius: 50%;
+            opacity: .35;
+            animation: float 5.4s ease-in-out infinite reverse;
+        }
+
+        .experiences {
+            padding: 82px 0 110px;
+            border-top: 1px solid var(--line);
+            scroll-margin-top: 20px;
+        }
+
+        .section-heading {
+            margin: 0 0 42px;
+            text-align: center;
+            font-size: clamp(26px, 3vw, 44px);
+            font-weight: 520;
+            letter-spacing: -.045em;
+        }
+
+        .experience-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 22px;
+        }
+
+        .experience-card {
+            position: relative;
+            display: grid;
+            min-height: 390px;
+            grid-template-columns: 1fr 1fr;
+            overflow: hidden;
+            border: 1px solid transparent;
+            border-radius: 26px;
+            transition: border-color 180ms ease, transform 180ms ease;
+        }
+
+        .experience-card:hover {
+            border-color: rgba(32, 32, 32, .15);
+            transform: translateY(-5px);
+        }
+
+        .experience-card.ninna {
+            background: var(--sage);
+        }
+
+        .experience-card.gigi {
+            background: var(--lilac);
+        }
+
+        .card-copy {
+            display: flex;
+            flex-direction: column;
+            align-items: flex-start;
+            padding: 34px;
+        }
+
+        .age {
+            margin: 0 0 auto;
+            font-size: 12px;
+            font-weight: 650;
+            letter-spacing: .12em;
+            text-transform: uppercase;
+        }
+
+        .card-copy h3 {
+            margin: 24px 0 8px;
+            font-size: clamp(28px, 3vw, 43px);
+            font-weight: 800;
+            letter-spacing: -.055em;
+            line-height: 1;
+        }
+
+        .card-copy p {
+            margin: 0 0 26px;
+            font-size: 15px;
+            line-height: 1.5;
+        }
+
+        .card-link {
+            display: inline-flex;
+            align-items: center;
+            gap: 12px;
+            padding-bottom: 5px;
+            border-bottom: 1px solid currentColor;
+            font-size: 13px;
+            font-weight: 700;
+            transition: gap 180ms ease;
+        }
+
+        .card-link:hover,
+        .card-link:focus-visible {
+            gap: 18px;
+        }
+
+        .card-art {
+            display: grid;
+            align-items: center;
+            justify-items: center;
+            padding: 30px 24px;
+        }
+
+        .card-art svg {
+            width: min(100%, 260px);
+            height: auto;
+            overflow: visible;
+        }
+
+        .card-art .float-one {
+            animation: float 4.2s ease-in-out infinite;
+        }
+
+        .card-art .float-two {
+            animation: float 4.8s ease-in-out infinite reverse;
+        }
+
+        .page-footer {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 32px 0 42px;
+            border-top: 1px solid var(--line);
+            font-size: 12px;
+            color: #5f5d58;
+        }
+
+        .reveal {
+            opacity: 0;
+            transform: translateY(22px);
+            transition: opacity 700ms ease, transform 700ms cubic-bezier(.22, .75, .22, 1);
+        }
+
+        .reveal.is-visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        .title-left {
+            animation: title-in-left 850ms cubic-bezier(.22, .75, .22, 1) both;
+        }
+
+        .title-right {
+            animation: title-in-right 850ms 120ms cubic-bezier(.22, .75, .22, 1) both;
+        }
+
+        .hero-copy,
+        .hero-actions {
+            animation: fade-in 700ms 420ms ease both;
+        }
+
+        @keyframes title-in-left {
+            from { opacity: 0; transform: translate(-38px, -28px); }
+            to { opacity: 1; transform: translate(0, -28px); }
+        }
+
+        @keyframes title-in-right {
+            from { opacity: 0; transform: translate(38px, 32px); }
+            to { opacity: 1; transform: translate(0, 32px); }
+        }
+
+        @keyframes character-in {
+            from { opacity: 0; transform: translate(-50%, -45%) scale(.94); }
+            to { opacity: 1; transform: translate(-50%, -50%) scale(1); }
+        }
+
+        @keyframes fade-in {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+
+        @keyframes float {
+            0%, 100% { transform: translateY(0) rotate(0); }
+            50% { transform: translateY(-8px) rotate(2deg); }
+        }
+
+        @keyframes twinkle {
+            0%, 100% { opacity: .72; transform: scale(.92) rotate(0); }
+            50% { opacity: 1; transform: scale(1.08) rotate(8deg); }
+        }
+
+        @media (max-width: 1050px) {
+            .page-shell {
+                width: min(100% - 40px, 1120px);
+            }
+
+            .hero-title {
+                font-size: clamp(64px, 9.5vw, 104px);
+            }
+
+            .hero-illustration {
+                width: clamp(350px, 43vw, 470px);
+            }
+
+            .hero-copy {
+                right: 2%;
+                bottom: 19%;
+            }
+
+            .experience-card {
+                grid-template-columns: 1fr;
+            }
+
+            .card-copy {
+                min-height: 260px;
+            }
+
+            .card-art {
+                position: absolute;
+                right: 10px;
+                bottom: 10px;
+                width: 48%;
+                opacity: .9;
+            }
+        }
+
+        @media (max-width: 760px) {
+            .page-shell {
+                width: calc(100% - 30px);
+            }
+
+            .site-header {
+                height: 72px;
+            }
+
+            .nav {
+                gap: 18px;
+                font-size: 12px;
+            }
+
+            .hero {
+                min-height: calc(100svh - 72px);
+                grid-template-columns: 1fr;
+                align-content: start;
+                padding: 34px 0 36px;
+            }
+
+            .hero-title {
+                display: block;
+                font-size: clamp(59px, 18vw, 92px);
+                line-height: .81;
+            }
+
+            .title-left,
+            .title-right {
+                position: relative;
+                z-index: 4;
+                display: block;
+                justify-self: auto;
+                transform: none;
+                text-align: left;
+            }
+
+            .title-right {
+                margin-top: 13px;
+                text-align: right;
+            }
+
+            .hero-illustration {
+                position: relative;
+                top: auto;
+                left: auto;
+                width: min(88vw, 470px);
+                margin: -18px auto -4px;
+                transform: none;
+                animation: character-in-mobile 850ms cubic-bezier(.22, .75, .22, 1) both;
+            }
+
+            .hero-copy {
+                position: relative;
+                right: auto;
+                bottom: auto;
+                width: min(90%, 390px);
+                margin: 0 auto 24px;
+                text-align: center;
+            }
+
+            .hero-actions {
+                position: relative;
+                bottom: auto;
+                left: auto;
+                flex-wrap: wrap;
+                justify-content: center;
+                transform: none;
+            }
+
+            .badge {
+                top: 34%;
+                right: 2%;
+                width: 74px;
+            }
+
+            .deco-star {
+                left: 6%;
+                bottom: 36%;
+                width: 30px;
+            }
+
+            .deco-dot {
+                display: none;
+            }
+
+            .experiences {
+                padding: 64px 0 78px;
+            }
+
+            .section-heading {
+                margin-bottom: 28px;
+            }
+
+            .experience-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .experience-card {
+                min-height: 410px;
+            }
+
+            .card-copy {
+                min-height: 270px;
+                padding: 28px;
+            }
+
+            .card-art {
+                right: 0;
+                bottom: 0;
+                width: 55%;
+            }
+
+            .page-footer {
+                align-items: flex-start;
+                flex-direction: column;
+                gap: 8px;
+            }
+
+            @keyframes character-in-mobile {
+                from { opacity: 0; transform: translateY(22px) scale(.94); }
+                to { opacity: 1; transform: translateY(0) scale(1); }
+            }
+        }
+
+        @media (max-width: 430px) {
+            .nav a:first-child {
+                display: none;
+            }
+
+            .hero-title {
+                font-size: clamp(52px, 17vw, 72px);
+            }
+
+            .hero-illustration {
+                width: 100%;
+            }
+
+            .hero-actions {
+                align-items: stretch;
+                flex-direction: column;
+            }
+
+            .button {
+                width: 100%;
+            }
+
+            .experience-card {
+                min-height: 440px;
+            }
+
+            .card-art {
+                width: 64%;
+            }
+        }
+
+        @media (prefers-reduced-motion: reduce) {
+            html {
+                scroll-behavior: auto;
+            }
+
+            *,
+            *::before,
+            *::after {
+                animation-duration: .01ms !important;
+                animation-iteration-count: 1 !important;
+                transition-duration: .01ms !important;
+            }
+        }
+    </style>
 </head>
-<body>
-    <main class="flex flex-col items-center justify-center min-h-screen bg-gray-100">
-        
-        <h1 class="text-2xl font-bold mb-4">Ecco i miei progetti</h1>
-        <ul>
-            <li><a href="personaggio1.html">Progetto 1</a></li>
-            <li><a href="personaggio4.html">Progetto 4</a></li>
-        </ul>
+<body class="m-0 overflow-x-hidden bg-paper font-sans text-ink antialiased">
+    <a class="skip-link" href="#contenuto">Vai al contenuto</a>
+    <header class="site-header page-shell relative z-20 flex h-[88px] items-center justify-between max-md:h-[72px]">
+        <a class="brand text-[clamp(18px,1.6vw,24px)] font-black tracking-[-.055em]" href="#" aria-label="piccolimondi, torna all'inizio">piccolimondi<span class="brand-dot text-peach">.</span></a>
+        <nav class="nav flex items-center gap-[34px] text-[13px] font-medium max-md:gap-[18px] max-md:text-[12px]" aria-label="Navigazione principale">
+            <a href="#progetto">Il progetto</a>
+            <a href="#esperienze">Esperienze</a>
+        </nav>
+    </header>
+
+    <main id="contenuto">
+        <section class="hero page-shell relative grid min-h-[calc(100svh-88px)] grid-cols-2 items-center px-0 py-[24px] pb-[56px] max-md:min-h-[calc(100svh-72px)] max-md:grid-cols-1 max-md:content-start max-md:py-[34px]" aria-labelledby="hero-title">
+            <h1 class="hero-title relative z-[3] contents m-0 font-display text-[clamp(72px,8.9vw,150px)] font-black uppercase leading-[.78] tracking-[-.082em] max-md:block max-md:text-[clamp(59px,18vw,92px)]" id="hero-title">
+                <span class="title-left">
+                    <span>PICCOLI</span>
+                    <span>MONDI.</span>
+                </span>
+                <span class="title-right">
+                    <span>GRANDI</span>
+                    <span>SOGNI.</span>
+                </span>
+            </h1>
+
+            <div class="hero-illustration" aria-hidden="true">
+                <svg viewBox="0 0 600 620" role="img" aria-label="Piccolo animaletto immaginario con un libro">
+                    <ellipse cx="300" cy="550" rx="188" ry="28" fill="#e8e6df"/>
+                    <path d="M171 197c-47-48-88-20-76 37 8 38 52 67 83 67Z" fill="#d9cbe9"/>
+                    <path d="M429 197c47-48 88-20 76 37-8 38-52 67-83 67Z" fill="#d9cbe9"/>
+                    <path d="M158 316c0-123 58-209 142-209 84 0 142 86 142 209v88c0 89-61 150-142 150-81 0-142-61-142-150Z" fill="#b1d0db"/>
+                    <path d="M171 258c15-84 65-132 129-132 64 0 114 48 129 132-34-27-82-42-129-42-47 0-95 15-129 42Z" fill="#98c1ce"/>
+                    <circle cx="241" cy="302" r="9" fill="#202020"/>
+                    <circle cx="359" cy="302" r="9" fill="#202020"/>
+                    <ellipse cx="300" cy="365" rx="67" ry="55" fill="#fcfbf7"/>
+                    <path d="M300 343c-16-20-43-8-39 15 4 24 39 39 39 39s35-15 39-39c4-23-23-35-39-15Z" fill="#d9cbe9"/>
+                    <path d="M300 354c-9-10-25-4-22 9 2 11 22 19 22 19s20-8 22-19c3-13-13-19-22-9Z" fill="#202020"/>
+                    <path d="M300 382v25" fill="none" stroke="#202020" stroke-width="6" stroke-linecap="round"/>
+                    <path d="M300 399c-17 0-31 10-38 23M300 399c17 0 31 10 38 23" fill="none" stroke="#202020" stroke-width="6" stroke-linecap="round"/>
+                    <path d="M214 389c-44 16-69 48-65 82 5 38 52 47 87 15 26-24 35-65 24-94Z" fill="#b1d0db"/>
+                    <path d="M386 389c44 16 69 48 65 82-5 38-52 47-87 15-26-24-35-65-24-94Z" fill="#b1d0db"/>
+                    <path d="M214 444c30-11 62-9 86 8v87c-30-10-61-12-92-2-17-23-15-68 6-93Z" fill="#d9cbe9"/>
+                    <path d="M386 444c-30-11-62-9-86 8v87c30-10 61-12 92-2 17-23 15-68-6-93Z" fill="#d9cbe9"/>
+                    <path d="M300 452v87" fill="none" stroke="#fcfbf7" stroke-width="5"/>
+                    <path d="M244 456c12 7 24 11 38 13M356 456c-12 7-24 11-38 13" fill="none" stroke="#b1d0db" stroke-width="4" stroke-linecap="round"/>
+                    <path d="m300 479 9 18 20 3-14 14 3 20-18-9-18 9 3-20-14-14 20-3Z" fill="#fff2ba"/>
+                    <path d="M166 478c-33 7-55 33-51 69 5 42 45 61 90 50" fill="none" stroke="#98c1ce" stroke-width="28" stroke-linecap="round"/>
+                    <path d="M434 478c33 7 55 33 51 69-5 42-45 61-90 50" fill="none" stroke="#98c1ce" stroke-width="28" stroke-linecap="round"/>
+                </svg>
+            </div>
+
+            <p class="hero-copy absolute z-[5] right-[6.5%] bottom-[20%] m-0 w-[clamp(240px,22vw,340px)] text-[clamp(14px,1.15vw,18px)] leading-[1.55] max-md:relative max-md:right-auto max-md:bottom-auto max-md:mx-auto max-md:mb-6 max-md:w-[min(90%,390px)] max-md:text-center">Un universo di esperienze per crescere, giocare e sognare.</p>
+
+            <div class="hero-actions absolute z-[5] bottom-[10%] left-1/2 flex items-center gap-3 -translate-x-1/2 max-md:relative max-md:bottom-auto max-md:left-auto max-md:flex-wrap max-md:justify-center max-md:translate-x-0">
+                <a class="button button-primary inline-flex min-h-[50px] items-center justify-center gap-[14px] rounded-full border border-ink bg-ink px-6 text-[14px] font-semibold text-paper transition-all hover:-translate-y-[3px] hover:bg-[#343434] max-[430px]:w-full" href="#esperienze">Esplora i nostri mondi <span class="arrow inline-grid h-7 w-7 place-items-center rounded-full border border-current text-[15px]" aria-hidden="true">→</span></a>
+                <a class="button button-secondary inline-flex min-h-[50px] items-center justify-center gap-[14px] rounded-full border border-ink bg-transparent px-6 text-[14px] font-semibold text-ink transition-all hover:-translate-y-[3px] hover:bg-ink hover:text-paper max-[430px]:w-full" href="#progetto">Scopri il progetto</a>
+            </div>
+
+            <div class="badge" aria-hidden="true">
+                <svg viewBox="0 0 120 120">
+                    <circle cx="60" cy="60" r="58" fill="#fff2ba"/>
+                    <defs>
+                        <path id="badge-circle" d="M60,60 m-42,0 a42,42 0 1,1 84,0 a42,42 0 1,1 -84,0"/>
+                    </defs>
+                    <text class="badge-text">
+                        <textPath href="#badge-circle" startOffset="2%">PICCOLI MONDI • GRANDI SOGNI •</textPath>
+                    </text>
+                    <path d="m60 40 5 13 14 1-11 9 4 14-12-8-12 8 4-14-11-9 14-1Z" fill="#e8a37e"/>
+                </svg>
+            </div>
+
+            <svg class="deco-star" viewBox="0 0 40 40" aria-hidden="true">
+                <path d="m20 1 4.6 13.2L38 20l-13.4 5.8L20 39l-4.6-13.2L2 20l13.4-5.8Z" fill="currentColor"/>
+            </svg>
+            <span class="deco-dot" aria-hidden="true"></span>
+        </section>
+
+        <section class="experiences page-shell border-t border-[#dedbd3] px-0 py-[82px] pb-[110px] max-md:py-[64px] max-md:pb-[78px]" id="esperienze" aria-labelledby="experiences-title">
+            <h2 class="section-heading mb-[42px] text-center text-[clamp(26px,3vw,44px)] font-medium tracking-[-.045em] max-md:mb-7" id="experiences-title">Ogni età, una nuova scoperta.</h2>
+            <div class="experience-grid grid grid-cols-2 gap-[22px] max-md:grid-cols-1" id="progetto">
+                <article class="experience-card ninna reveal relative grid min-h-[390px] grid-cols-2 overflow-hidden rounded-[26px] bg-sage max-md:min-h-[410px]">
+                    <div class="card-copy flex flex-col items-start p-[34px] max-md:min-h-[270px] max-md:p-7">
+                        <p class="age m-0 mb-auto text-[12px] font-semibold uppercase tracking-[.12em]">0–2 anni</p>
+                        <h3 class="my-6 mb-2 text-[clamp(28px,3vw,43px)] font-extrabold leading-none tracking-[-.055em]">Il mondo di Ninna</h3>
+                        <p class="mb-[26px] text-[15px] leading-[1.5]">Piccoli sogni, grandi coccole.<br>Un'esperienza dedicata al rilassamento e alla buonanotte.</p>
+                        <a class="card-link inline-flex items-center gap-3 border-b border-current pb-[5px] text-[13px] font-bold hover:gap-[18px]" href="Ninna.html">Scopri Ninna <span aria-hidden="true">→</span></a>
+                    </div>
+                    <div class="card-art" aria-hidden="true">
+                        <svg viewBox="0 0 260 280">
+                            <circle cx="130" cy="140" r="105" fill="#fcfbf7"/>
+                            <path d="M78 191c4-64 32-108 74-108 43 0 71 44 74 108-34 30-114 30-148 0Z" fill="#b1d0db"/>
+                            <path d="M82 130c16-35 42-54 70-54 28 0 54 19 70 54-39-18-101-18-140 0Z" fill="#98c1ce"/>
+                            <circle cx="124" cy="149" r="6" fill="#202020"/>
+                            <circle cx="179" cy="149" r="6" fill="#202020"/>
+                            <path d="M145 174c11 10 27 10 38 0" fill="none" stroke="#202020" stroke-width="5" stroke-linecap="round"/>
+                            <path d="m149 97 7 18 19 2-14 13 4 19-16-10-16 10 4-19-14-13 19-2Z" fill="#fff2ba" class="float-one"/>
+                            <path d="M54 82c10-14 23-14 34 0-11 14-24 14-34 0Z" fill="#e8a37e" class="float-two"/>
+                        </svg>
+                    </div>
+                </article>
+
+                <article class="experience-card gigi reveal relative grid min-h-[390px] grid-cols-2 overflow-hidden rounded-[26px] bg-lilac max-md:min-h-[410px]">
+                    <div class="card-copy flex flex-col items-start p-[34px] max-md:min-h-[270px] max-md:p-7">
+                        <p class="age m-0 mb-auto text-[12px] font-semibold uppercase tracking-[.12em]">5–7 anni</p>
+                        <h3 class="my-6 mb-2 text-[clamp(28px,3vw,43px)] font-extrabold leading-none tracking-[-.055em]">Il mondo di Gigi</h3>
+                        <p class="mb-[26px] text-[15px] leading-[1.5]">Piccoli esploratori, grandi scoperte!<br>Un'esperienza dedicata all'apprendimento attraverso il gioco.</p>
+                        <a class="card-link inline-flex items-center gap-3 border-b border-current pb-[5px] text-[13px] font-bold hover:gap-[18px]" href="Gigi.html">Scopri Gigi <span aria-hidden="true">→</span></a>
+                    </div>
+                    <div class="card-art" aria-hidden="true">
+                        <svg viewBox="0 0 260 280">
+                            <circle cx="130" cy="140" r="105" fill="#fcfbf7"/>
+                            <ellipse cx="130" cy="151" rx="74" ry="55" fill="#e8a37e"/>
+                            <circle cx="92" cy="140" r="8" fill="#202020"/>
+                            <circle cx="168" cy="140" r="8" fill="#202020"/>
+                            <circle cx="130" cy="166" r="12" fill="#fff2ba"/>
+                            <path d="M59 127c-30-16-33-49-5-58 21-7 40 14 34 35M201 127c30-16 33-49 5-58-21-7-40 14-34 35" fill="#e8a37e" stroke="#202020" stroke-width="4" stroke-linecap="round"/>
+                            <path d="M61 174c-19 22-26 48-15 65M199 174c19 22 26 48 15 65" fill="none" stroke="#e8a37e" stroke-width="18" stroke-linecap="round"/>
+                            <path d="M91 113c6-17 18-23 32-18M169 113c-6-17-18-23-32-18" fill="none" stroke="#202020" stroke-width="4" stroke-linecap="round"/>
+                            <circle cx="198" cy="72" r="14" fill="#fff2ba" class="float-one"/>
+                            <circle cx="57" cy="76" r="9" fill="#b1d0db" class="float-two"/>
+                        </svg>
+                    </div>
+                </article>
+            </div>
+        </section>
     </main>
+
+    <footer class="page-footer page-shell flex items-center justify-between border-t border-[#dedbd3] py-8 pb-[42px] text-[12px] text-[#5f5d58] max-md:flex-col max-md:items-start max-md:gap-2">
+        <span>piccolimondi. — esperienze per crescere</span>
+        <span>Disegnato con cura per piccoli grandi sogni.</span>
+    </footer>
+
+    <script>
+        const revealElements = document.querySelectorAll(".reveal");
+
+        if ("IntersectionObserver" in window) {
+            const observer = new IntersectionObserver(entries => {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) {
+                        entry.target.classList.add("is-visible");
+                        observer.unobserve(entry.target);
+                    }
+                });
+            }, { threshold: .16 });
+
+            revealElements.forEach(element => observer.observe(element));
+        } else {
+            revealElements.forEach(element => element.classList.add("is-visible"));
+        }
+    </script>
 </body>
 </html>
